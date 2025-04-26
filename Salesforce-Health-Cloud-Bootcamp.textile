@@ -62,7 +62,7 @@
   <div class="hero">
     <h1>🚀 Master Salesforce Health Cloud: From Admin to Architect</h1>
     <p>Join a live 6-week bootcamp to learn Health Cloud, EMR/FHIR integrations, Experience Cloud, and CRM Analytics.</p>
-    <a href="#waitlist">Join the Waitlist</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScjRd_vOE7qtt4VxlWEGO6xW9mKD14aukpIT3AXSstJm6uEww/viewform?usp=header">Join the Waitlist</a>
   </div>
 
   <div class="container">
@@ -112,7 +112,7 @@
     <div class="cta" id="waitlist">
       <h2>Ready to Transform Your Salesforce Career?</h2>
       <p>Spots are limited. Would you be interested if I created something like this?</p>
-      <a href="#">Yes! Add Me to the Waitlist</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScjRd_vOE7qtt4VxlWEGO6xW9mKD14aukpIT3AXSstJm6uEww/viewform?usp=header">Yes! Add Me to the Waitlist</a>
     </div>
   </div>
 </body>
