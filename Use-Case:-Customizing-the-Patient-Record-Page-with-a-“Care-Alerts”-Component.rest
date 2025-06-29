@@ -1,0 +1,83 @@
+🔨 Implementation Steps
+1. Create a Custom Object: Care_Alert__c
+Fields:
+
+Alert_Type__c (Picklist – Allergy, Fall Risk, Discharge, etc.)
+
+Alert_Message__c (Text)
+
+Patient__c (Lookup to Account)
+
+Severity__c (Picklist – High, Medium, Low)
+
+Is_Active__c (Checkbox)
+
+2. Build a Lightning Web Component: careAlerts
+This component will display active alerts for the current patient.
+
+careAlerts.js
+javascript
+Copy
+Edit
+import { LightningElement, api, wire } from 'lwc';
+import getCareAlerts from '@salesforce/apex/CareAlertController.getAlerts';
+
+export default class CareAlerts extends LightningElement {
+    @api recordId;
+    alerts = [];
+
+    @wire(getCareAlerts, { patientId: '$recordId' })
+    wiredAlerts({ error, data }) {
+        if (data) {
+            this.alerts = data;
+        } else if (error) {
+            this.alerts = [];
+        }
+    }
+}
+careAlerts.html
+html
+Copy
+Edit
+<template>
+    <lightning-card title="Care Alerts">
+        <template if:true={alerts.length}>
+            <template for:each={alerts} for:item="alert">
+                <p key={alert.Id}><strong>{alert.Alert_Type__c}:</strong> {alert.Alert_Message__c}</p>
+            </template>
+        </template>
+        <template if:false={alerts.length}>
+            <p>No active alerts.</p>
+        </template>
+    </lightning-card>
+</template>
+Apex Controller: CareAlertController.cls
+apex
+Copy
+Edit
+public with sharing class CareAlertController {
+    @AuraEnabled(cacheable=true)
+    public static List<Care_Alert__c> getAlerts(Id patientId) {
+        return [SELECT Id, Alert_Type__c, Alert_Message__c 
+                FROM Care_Alert__c 
+                WHERE Patient__c = :patientId AND Is_Active__c = true];
+    }
+}
+3. Add the Component to the Health Cloud Patient Record Page
+Open Lightning App Builder
+
+Edit the Patient Record Page
+
+Drag and drop the careAlerts LWC onto the page
+
+Set visibility to:
+
+Only show if user Profile = Nurse, Care Coordinator
+
+4. Test
+Create sample Care_Alert__c records linked to a patient
+
+Open the patient record as a Nurse user
+
+You should see alert messages in the component
+
