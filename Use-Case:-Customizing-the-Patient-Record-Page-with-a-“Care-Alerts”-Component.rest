@@ -16,13 +16,14 @@ Is_Active__c (Checkbox)
 This component will display active alerts for the current patient.
 
 careAlerts.js
+
 import { LightningElement, api, wire } from 'lwc';
+
 import getCareAlerts from '@salesforce/apex/CareAlertController.getAlerts';
 
 export default class CareAlerts extends LightningElement {
     @api recordId;
     alerts = [];
-
     @wire(getCareAlerts, { patientId: '$recordId' })
     wiredAlerts({ error, data }) {
         if (data) {
@@ -32,7 +33,9 @@ export default class CareAlerts extends LightningElement {
         }
     }
 }
+
 careAlerts.html
+
 <template>
     <lightning-card title="Care Alerts">
         <template if:true={alerts.length}>
@@ -45,7 +48,9 @@ careAlerts.html
         </template>
     </lightning-card>
 </template>
+
 Apex Controller: CareAlertController.cls
+
 public with sharing class CareAlertController {
     @AuraEnabled(cacheable=true)
     public static List<Care_Alert__c> getAlerts(Id patientId) {
@@ -54,6 +59,7 @@ public with sharing class CareAlertController {
                 WHERE Patient__c = :patientId AND Is_Active__c = true];
     }
 }
+
 3. Add the Component to the Health Cloud Patient Record Page
 Open Lightning App Builder
 
