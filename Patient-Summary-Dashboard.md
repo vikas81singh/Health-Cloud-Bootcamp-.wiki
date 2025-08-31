@@ -1,4 +1,4 @@
-File 1: patientSummaryDashboard.html
+patientSummaryDashboard.html
 <template>
     <lightning-card title="Patient 360 Summary" icon-name="standard:individual">
         <div class="slds-p-around_medium">
